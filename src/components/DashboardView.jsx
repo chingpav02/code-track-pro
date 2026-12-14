@@ -6,7 +6,6 @@ import {
   BookOpen,
   Code2,
   Bug,
-  Layers,
   Printer,
   ChevronRight,
   CheckCircle2,
@@ -94,7 +93,7 @@ export default function DashboardView({
               className="py-2.5 px-4 rounded-2xl bg-white text-emerald-800 font-extrabold text-xs sm:text-sm shadow-sm hover:bg-emerald-50 active:scale-[0.98] transition inline-flex items-center gap-2 cursor-pointer"
             >
               <Play className="w-4 h-4 fill-current" />
-              {state.lastStudy?.lessonId ? 'បន្តមេរៀនចុងក្រោយ' : 'ចាប់ផ្ដើមមេរៀនបន្ទាប់'}
+              {state.lastStudy?.lessonId ? 'បន្តមេរៀនចុងក្រោយ' : 'ចាប់ផ្ដើមមេរៀនដំបូង'}
             </button>
             <button
               onClick={() => onNavigate('labs')}
@@ -108,27 +107,64 @@ export default function DashboardView({
               className="py-2.5 px-3.5 rounded-2xl bg-slate-900/60 border border-white/20 text-emerald-200 font-bold text-xs hover:bg-slate-900/80 transition inline-flex items-center gap-1.5 cursor-pointer ml-auto"
             >
               <Clock className="w-3.5 h-3.5" />
-              {timerRunning ? 'Timer កំពុងរត់...' : 'ចាប់ផ្ដើម Study Timer'}
+              {timerRunning ? 'Timer កំពុងរត់...' : 'ចាប់ផ្ដើមម៉ោងរៀន'}
             </button>
           </div>
+        </div>
+      </section>
+
+      {/* Beginner 3-Step Guide Strip */}
+      <section className="rounded-3xl bg-white border border-emerald-200/80 p-4 sm:p-5 shadow-xs space-y-3">
+        <div className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+          <BookOpen className="w-4 h-4 text-emerald-600" />
+          របៀបប្រើ App នេះឱ្យឆាប់ចេះ (៣ ជំហានងាយៗ)
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <button
+            onClick={() => onOpenLevel('L1')}
+            className="text-left rounded-2xl border border-emerald-200 bg-emerald-50/60 p-3.5 hover:bg-emerald-50 transition cursor-pointer"
+          >
+            <div className="font-extrabold text-emerald-800">១. រៀនមេរៀន &amp; មើលរូបភាព</div>
+            <p className="text-xs text-slate-700 khmer-prose mt-1">
+              អានសង្ខេប ១ ប្រយោគ មើលដ្យាក្រាម និងចុចលើកូដម្ដង ១ បន្ទាត់ឱ្យយល់សាច់រឿងសិន។
+            </p>
+          </button>
+          <button
+            onClick={() => onNavigate('labs')}
+            className="text-left rounded-2xl border border-indigo-200 bg-indigo-50/60 p-3.5 hover:bg-indigo-50 transition cursor-pointer"
+          >
+            <div className="font-extrabold text-indigo-800">២. អនុវត្ត Labs (ទាយលទ្ធផល &amp; កូដ)</div>
+            <p className="text-xs text-slate-700 khmer-prose mt-1">
+              ហ្វឹកហាត់ទាយ Output, រកបន្ទាត់ Bug និងសរសេរ JS ឱ្យជាប់ Test Cases ផ្ទាល់។
+            </p>
+          </button>
+          <button
+            onClick={() => onNavigate('exams')}
+            className="text-left rounded-2xl border border-rose-200 bg-rose-50/60 p-3.5 hover:bg-rose-50 transition cursor-pointer"
+          >
+            <div className="font-extrabold text-rose-800">៣. ប្រឡង &amp; កត់ត្រា Bug</div>
+            <p className="text-xs text-slate-700 khmer-prose mt-1">
+              ធ្វើ Mock Exam ត្រៀមសម្ភាសន៍ និងកត់ត្រា Error ដែលធ្លាប់ជួបទុករំលឹក។
+            </p>
+          </button>
         </div>
       </section>
 
       {/* Quick KPI Strip */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-xs">
-          <div className="text-xs font-bold text-slate-500">មេរៀន L1–L5</div>
+          <div className="text-xs font-bold text-slate-500">មេរៀនដែលបានរៀនចប់</div>
           <div className="text-2xl font-extrabold font-mono-num text-slate-900 mt-1">
             {stats.completedLessonsCount}
             <span className="text-sm font-semibold text-slate-400">/{stats.totalLessonsCount}</span>
           </div>
           <div className="text-[11px] text-emerald-700 font-semibold mt-1">
-            ភាសាមើលបច្ចុប្បន្ន៖ {codeLang === 'js' ? 'JavaScript' : 'Java'}
+            ភាសាកំពុងបង្ហាញ៖ {codeLang === 'js' ? 'JavaScript' : 'Java'}
           </div>
         </div>
 
         <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-xs">
-          <div className="text-xs font-bold text-slate-500">លំហាត់ Coding Labs</div>
+          <div className="text-xs font-bold text-slate-500">លំហាត់អនុវត្ត Coding Labs</div>
           <div className="text-2xl font-extrabold font-mono-num text-slate-900 mt-1">
             {stats.labsSolvedCount}
             <span className="text-sm font-semibold text-slate-400">/{stats.totalLabsCount}</span>
@@ -139,7 +175,7 @@ export default function DashboardView({
         </div>
 
         <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-xs">
-          <div className="text-xs font-bold text-slate-500">SRS Flashcards ត្រូវរំលឹក</div>
+          <div className="text-xs font-bold text-slate-500">កាតរំលឹក (Flashcards) ថ្ងៃនេះ</div>
           <div className="text-2xl font-extrabold font-mono-num text-slate-900 mt-1">
             {stats.dueFlashcardsCount}
             <span className="text-sm font-semibold text-slate-400">/{stats.totalFlashcardsCount}</span>
@@ -148,21 +184,21 @@ export default function DashboardView({
             onClick={() => onNavigate('flashcards')}
             className="text-[11px] text-teal-700 font-bold mt-1 hover:underline cursor-pointer"
           >
-            រំលឹកឥឡូវនេះ →
+            ចុចរំលឹកឥឡូវនេះ →
           </button>
         </div>
 
         <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-xs">
-          <div className="text-xs font-bold text-slate-500">ឃ្លាំង Bug ផ្ទាល់ខ្លួន</div>
+          <div className="text-xs font-bold text-slate-500">កំណត់ត្រា Bug ផ្ទាល់ខ្លួន</div>
           <div className="text-2xl font-extrabold font-mono-num text-slate-900 mt-1">
             {activeBugsCount}
-            <span className="text-sm font-semibold text-slate-400"> Active</span>
+            <span className="text-sm font-semibold text-slate-400"> មិនទាន់ចេះច្បាស់</span>
           </div>
           <button
             onClick={() => onNavigate('exams')}
             className="text-[11px] text-rose-600 font-bold mt-1 hover:underline cursor-pointer"
           >
-            បើក Bug Journal →
+            បើកមើល Bug Journal →
           </button>
         </div>
       </section>
@@ -173,7 +209,7 @@ export default function DashboardView({
           <div className="flex items-center justify-between">
             <h3 className="text-base font-extrabold text-slate-900 inline-flex items-center gap-2">
               <Target className="w-5 h-5 text-emerald-600" />
-              ភារកិច្ចប្រចាំថ្ងៃ ៤៥ នាទី (Daily Engineering Loop)
+              ភារកិច្ចប្រចាំថ្ងៃ ៤៥ នាទី (រៀនតិចតែទៀងទាត់)
             </h3>
             <span className="text-xs font-bold text-slate-500">ធ្វើឱ្យជាប់ជាប្រចាំ</span>
           </div>
@@ -182,14 +218,14 @@ export default function DashboardView({
             {[
               {
                 done: stats.completedLessonsCount > 0,
-                title: `១. អាន & មើល Visual Trace មេរៀន "${nextRecommendedLesson.titleKm}"`,
-                sub: 'ផ្ដោតលើ Mental Model + កូដ JS/Java ម្ដង ១ បន្ទាត់ (១៥ នាទី)',
+                title: `១. មើលរូបភាព & កូដមេរៀន "${nextRecommendedLesson.titleKm}"`,
+                sub: 'ផ្ដោតលើសង្ខេប ១ ប្រយោគ + កូដ JS/Java ម្ដង ១ បន្ទាត់ (១៥ នាទី)',
                 actionLabel: 'បើកមេរៀន',
                 onClick: () => onResumeLesson(nextRecommendedLesson.id)
               },
               {
                 done: stats.labsSolvedCount > 0,
-                title: '២. ដោះស្រាយ ១ Predict Output / Bug Hunter និង ១ Live JS Runner',
+                title: '២. ដោះស្រាយ ១ លំហាត់ទាយលទ្ធផល / Bug Hunter និង ១ Live JS Runner',
                 sub: 'ហ្វឹកហាត់អានកូដ រកកំហុស និងសរសេរកូដឱ្យជាប់ Test Cases (២០ នាទី)',
                 actionLabel: 'ចូល Labs',
                 onClick: () => onNavigate('labs')
@@ -214,7 +250,7 @@ export default function DashboardView({
                   )}
                   <div className="min-w-0">
                     <div className="text-sm font-bold text-slate-900 truncate">{item.title}</div>
-                    <div className="text-xs text-slate-500">{item.sub}</div>
+                    <div className="text-xs text-slate-600">{item.sub}</div>
                   </div>
                 </div>
                 <button
@@ -232,16 +268,16 @@ export default function DashboardView({
           <div className="space-y-3">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-extrabold">
               <Sparkles className="w-3.5 h-3.5" />
-              ការវិភាគចំណុចគួរពង្រឹង
+              ការណែនាំចំណុចគួរពង្រឹង
             </div>
             <div>
-              <div className="text-xs font-semibold text-slate-500">ផ្នែកខ្សោយបំផុតបច្ចុប្បន្ន</div>
+              <div className="text-xs font-semibold text-slate-500">ផ្នែកគួរបន្ថែមបច្ចុប្បន្ន</div>
               <div className="text-lg font-extrabold text-slate-900 mt-0.5">
                 {weakestMeta.labelKm}{' '}
                 <span className="font-mono-num text-emerald-700">({stats.weakestPillar[1]}%)</span>
               </div>
             </div>
-            <p className="text-xs text-slate-600 leading-relaxed bg-slate-50 rounded-2xl p-3 border border-slate-200/70">
+            <p className="text-xs sm:text-sm text-slate-700 khmer-prose bg-slate-50 rounded-2xl p-3.5 border border-slate-200/70">
               {stats.diagnosisKm}
             </p>
           </div>
@@ -261,10 +297,10 @@ export default function DashboardView({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-base font-extrabold text-slate-900">
-              ផ្លូវដើរ ៥ កម្រិត (Roadmap L1 → L5 ពីគ្រឹះដល់ចូលធ្វើការ)
+              ផ្លូវដើរ ៥ កម្រិត (ពីគ្រឹះ L1 រហូតដល់ចូលធ្វើការ L5)
             </h3>
             <p className="text-xs text-slate-500">
-              ចុចលើកម្រិតណាមួយដើម្បីចូលរៀនមេរៀន និង Visual Simulators របស់កម្រិតនោះ
+              ចុចលើកម្រិតណាមួយដើម្បីចូលរៀនមេរៀន និងរូបភាពរបស់កម្រិតនោះ
             </p>
           </div>
           <button
@@ -292,7 +328,7 @@ export default function DashboardView({
                   </span>
                 </div>
                 <div className="text-sm font-extrabold text-slate-900 leading-snug">{lv.titleKm}</div>
-                <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">{lv.descKm}</p>
+                <p className="text-xs text-slate-600 mt-1 leading-relaxed">{lv.descKm}</p>
               </div>
               <div className="h-1.5 rounded-full bg-slate-200 overflow-hidden">
                 <div

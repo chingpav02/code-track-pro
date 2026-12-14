@@ -22,8 +22,12 @@
     font-family: var(--font-sans);
     background-color: #f5f7fb;
     color: #0f172a;
-    line-height: 1.65;
+    line-height: 1.75;
     overflow-x: clip;
+  }
+
+  .khmer-prose {
+    line-height: 1.85;
   }
 
   code,

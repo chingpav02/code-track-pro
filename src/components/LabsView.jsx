@@ -13,7 +13,8 @@ import {
   ArrowUp,
   ArrowDown,
   GitCommitHorizontal,
-  Sparkles
+  Sparkles,
+  ArrowRight
 } from 'lucide-react';
 import {
   PREDICT_OUTPUT_CHALLENGES,
@@ -24,6 +25,7 @@ import {
 } from '../data/labsData';
 import { runJsPlayground } from '../utils/codeRunner';
 import { validateConventionalCommit } from '../utils/analytics';
+import CodeBlock, { renderHighlightedLine } from './CodeBlock';
 
 const LAB_TABS = [
   { id: 'playground', labelKm: 'Live JS Runner', sub: 'សរសេរកូដ + Test', icon: Terminal },
@@ -142,6 +144,8 @@ export default function LabsView({
   const [commitInputs, setCommitInputs] = useState({});
   const [commitCheckRes, setCommitCheckRes] = useState({});
 
+  const firstTest = activePg.testCases[0];
+
   return (
     <div className="space-y-4">
       {/* Lab Switcher */}
@@ -222,8 +226,35 @@ export default function LabsView({
               )}
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">{activePg.descriptionKm}</p>
-            <div className="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-900">
+            <p className="text-sm text-slate-700 khmer-prose">{activePg.descriptionKm}</p>
+
+            {/* Clear Input -> Expected Output Example Card */}
+            {firstTest && (
+              <div className="rounded-2xl border border-teal-200 bg-teal-50/60 p-3.5 space-y-2">
+                <div className="text-xs font-extrabold text-teal-800">
+                  👀 ឧទាហរណ៍ Input → Output (មើលឱ្យយល់សិនមុនសរសេរកូដ)៖
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-11 gap-2 items-center text-xs font-mono-code">
+                  <div className="sm:col-span-5 rounded-xl bg-white border border-teal-200 p-2.5 overflow-x-auto">
+                    <span className="text-[10px] font-sans font-extrabold text-slate-500 block mb-0.5">INPUT:</span>
+                    <pre className="whitespace-pre-wrap text-slate-800">
+                      {firstTest.args.map((a) => JSON.stringify(a)).join(', ')}
+                    </pre>
+                  </div>
+                  <div className="sm:col-span-1 flex justify-center">
+                    <ArrowRight className="w-4 h-4 text-teal-600 rotate-90 sm:rotate-0" />
+                  </div>
+                  <div className="sm:col-span-5 rounded-xl bg-slate-900 text-emerald-300 p-2.5 overflow-x-auto">
+                    <span className="text-[10px] font-sans font-extrabold text-emerald-400 block mb-0.5">
+                      EXPECTED OUTPUT:
+                    </span>
+                    <pre className="whitespace-pre-wrap">{JSON.stringify(firstTest.expected)}</pre>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div className="rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs sm:text-sm text-amber-900 khmer-prose">
               💼 <strong>ប្រើនៅក្រុមហ៊ុន៖</strong> {activePg.workplaceContextKm}
             </div>
 
@@ -257,7 +288,7 @@ export default function LabsView({
                 onClick={() => setShowHint((h) => !h)}
                 className="px-3 py-2 rounded-xl border border-amber-200 bg-amber-50 text-amber-800 text-xs font-bold hover:bg-amber-100 inline-flex items-center gap-1.5 cursor-pointer"
               >
-                <Lightbulb className="w-4 h-4" /> Hint
+                <Lightbulb className="w-4 h-4" /> មើលគន្លឹះ (Hint)
               </button>
               <button
                 onClick={() =>
@@ -279,7 +310,7 @@ export default function LabsView({
             </div>
 
             {showHint && (
-              <div className="rounded-xl bg-indigo-50 border border-indigo-200 px-3.5 py-2.5 text-xs text-indigo-900">
+              <div className="rounded-xl bg-indigo-50 border border-indigo-200 px-3.5 py-2.5 text-xs sm:text-sm text-indigo-900 khmer-prose">
                 💡 <strong>គន្លឹះ៖</strong> {activePg.hintsKm}
               </div>
             )}
@@ -367,10 +398,8 @@ export default function LabsView({
                     </span>
                   )}
                 </div>
-                <h3 className="text-sm font-extrabold text-slate-900">{item.titleKm}</h3>
-                <pre className="rounded-2xl bg-slate-900 text-emerald-200 p-3 text-xs font-mono-code overflow-x-auto">
-                  {item.code}
-                </pre>
+                <h3 className="text-sm sm:text-base font-extrabold text-slate-900">{item.titleKm}</h3>
+                <CodeBlock code={item.code} title="តើកូដនេះបង្ហាញលទ្ធផលអ្វី?" showLineNumbers />
                 <div className="grid grid-cols-1 gap-1.5">
                   {item.options.map((opt, idx) => {
                     const isCorrect = idx === item.correctIndex;
@@ -389,7 +418,7 @@ export default function LabsView({
                             onMarkSolved('solvedPredict', item.id, item.titleKm);
                           }
                         }}
-                        className={`text-left px-3 py-2 rounded-xl border text-xs font-mono-code transition cursor-pointer ${cls}`}
+                        className={`text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-mono-code transition cursor-pointer ${cls}`}
                       >
                         {opt}
                       </button>
@@ -397,7 +426,7 @@ export default function LabsView({
                   })}
                 </div>
                 {answered && (
-                  <div className="rounded-xl bg-amber-50 border border-amber-200 p-2.5 text-xs text-amber-950">
+                  <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs sm:text-sm text-amber-950 khmer-prose">
                     💡 {item.explanationKm}
                   </div>
                 )}
@@ -442,36 +471,38 @@ export default function LabsView({
                 {activeBug.level} • Bug Investigation
               </span>
               <h3 className="text-base sm:text-lg font-extrabold text-slate-900 mt-1">{activeBug.titleKm}</h3>
-              <p className="text-xs text-rose-700 font-semibold mt-1">🚨 រោគសញ្ញា៖ {activeBug.symptomKm}</p>
+              <p className="text-xs sm:text-sm text-rose-700 font-semibold mt-1">
+                🚨 រោគសញ្ញា៖ {activeBug.symptomKm}
+              </p>
             </div>
 
             <div>
               <div className="text-xs font-bold text-slate-600 mb-1.5">
                 ជំហាន ១៖ ចុចលើបន្ទាត់កូដដែលអ្នកគិតថាមាន Bug
               </div>
-              <div className="rounded-2xl bg-slate-900 p-3 space-y-1 overflow-x-auto">
+              <div className="rounded-2xl bg-[#0F172A] border border-slate-800 p-3 space-y-1 overflow-x-auto">
                 {activeBug.codeLines.map((line, idx) => {
                   const lineNo = idx + 1;
                   const isPicked = clickedLine === lineNo;
                   const isRealBug = lineNo === activeBug.bugLineNumber;
-                  let rowCls = 'text-slate-200 hover:bg-slate-800';
-                  if (isPicked && isRealBug) rowCls = 'bg-emerald-500/25 text-emerald-200 ring-1 ring-emerald-400';
-                  else if (isPicked && !isRealBug) rowCls = 'bg-rose-500/25 text-rose-200 ring-1 ring-rose-400';
+                  let rowCls = 'hover:bg-slate-800';
+                  if (isPicked && isRealBug) rowCls = 'bg-emerald-500/25 ring-1 ring-emerald-400';
+                  else if (isPicked && !isRealBug) rowCls = 'bg-rose-500/25 ring-1 ring-rose-400';
                   return (
                     <button
                       key={lineNo}
                       onClick={() => setClickedLine(lineNo)}
-                      className={`w-full text-left flex items-start gap-3 px-2.5 py-1 rounded-lg font-mono-code text-xs cursor-pointer transition ${rowCls}`}
+                      className={`w-full text-left flex items-start gap-3 px-2.5 py-1 rounded-lg font-mono-code text-xs sm:text-[13px] cursor-pointer transition ${rowCls}`}
                     >
                       <span className="w-5 text-right text-slate-500 font-mono-num shrink-0">{lineNo}</span>
-                      <span className="whitespace-pre">{line}</span>
+                      <span className="whitespace-pre">{renderHighlightedLine(line)}</span>
                     </button>
                   );
                 })}
               </div>
               {clickedLine !== null && (
                 <div
-                  className={`mt-2 text-xs font-bold px-3 py-1.5 rounded-xl ${
+                  className={`mt-2 text-xs sm:text-sm font-bold px-3 py-2 rounded-xl ${
                     clickedLine === activeBug.bugLineNumber
                       ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                       : 'bg-rose-50 text-rose-800 border border-rose-200'
@@ -504,7 +535,7 @@ export default function LabsView({
                         onMarkSolved('solvedBugs', activeBug.id, activeBug.titleKm);
                       }
                     }}
-                    className={`w-full text-left px-3.5 py-2.5 rounded-xl border text-xs transition cursor-pointer ${cls}`}
+                    className={`w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition cursor-pointer ${cls}`}
                   >
                     {opt}
                   </button>
@@ -513,7 +544,7 @@ export default function LabsView({
             </div>
 
             {pickedBugOpt !== null && (
-              <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-950">
+              <div className="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs sm:text-sm text-amber-950 khmer-prose">
                 💡 {activeBug.explanationKm}
               </div>
             )}
@@ -550,18 +581,18 @@ export default function LabsView({
           <div className="lg:col-span-8 rounded-3xl bg-white border border-slate-200/90 p-5 shadow-xs space-y-4">
             <div>
               <h3 className="text-base font-extrabold text-slate-900">{activePuzzle.titleKm}</h3>
-              <p className="text-xs text-slate-600 mt-1">{activePuzzle.promptKm}</p>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">{activePuzzle.promptKm}</p>
             </div>
 
             <div className="space-y-2">
               {blockOrder.map((line, idx) => (
                 <div
                   key={`${idx}-${line}`}
-                  className="flex items-center justify-between gap-2 rounded-xl bg-slate-900 text-emerald-200 px-3 py-2 border border-slate-800"
+                  className="flex items-center justify-between gap-2 rounded-xl bg-slate-900 px-3 py-2 border border-slate-800"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span className="text-[11px] font-mono-num text-slate-500">{idx + 1}.</span>
-                    <span className="font-mono-code text-xs truncate">{line}</span>
+                    <span className="font-mono-code text-xs truncate">{renderHighlightedLine(line)}</span>
                   </div>
                   <div className="flex items-center gap-1 shrink-0">
                     <button
@@ -607,7 +638,7 @@ export default function LabsView({
 
             {blockChecked !== null && (
               <div
-                className={`rounded-xl px-3.5 py-2.5 text-xs font-bold border ${
+                className={`rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold border ${
                   blockChecked
                     ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
                     : 'bg-rose-50 border-rose-200 text-rose-800'
@@ -666,7 +697,7 @@ export default function LabsView({
                   )}
                 </div>
 
-                <p className="text-xs sm:text-sm text-slate-700 bg-slate-50 rounded-2xl p-3.5 border border-slate-200/70 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-700 bg-slate-50 rounded-2xl p-3.5 border border-slate-200/70 khmer-prose">
                   {tk.descriptionKm}
                 </p>
 
@@ -675,7 +706,7 @@ export default function LabsView({
                   {tk.acceptanceCriteria.map((ac, idx) => (
                     <label
                       key={idx}
-                      className="flex items-start gap-2.5 rounded-xl border border-slate-200/80 px-3 py-2 text-xs text-slate-800 cursor-pointer hover:bg-slate-50"
+                      className="flex items-start gap-2.5 rounded-xl border border-slate-200/80 px-3 py-2 text-xs sm:text-sm text-slate-800 cursor-pointer hover:bg-slate-50"
                     >
                       <input
                         type="checkbox"
@@ -686,7 +717,7 @@ export default function LabsView({
                             [tk.id]: { ...(prev[tk.id] || {}), [idx]: e.target.checked }
                           }))
                         }
-                        className="mt-0.5 accent-emerald-600"
+                        className="mt-1 accent-emerald-600"
                       />
                       <span>{ac}</span>
                     </label>
@@ -740,7 +771,7 @@ export default function LabsView({
                   )}
                 </div>
 
-                <div className="rounded-xl bg-indigo-50 border border-indigo-200 px-3.5 py-2.5 text-xs text-indigo-950 inline-flex items-start gap-2 w-full">
+                <div className="rounded-xl bg-indigo-50 border border-indigo-200 px-3.5 py-2.5 text-xs sm:text-sm text-indigo-950 inline-flex items-start gap-2 w-full khmer-prose">
                   <Sparkles className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
                   <span>{tk.seniorNoteKm}</span>
                 </div>
