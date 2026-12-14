@@ -16,14 +16,17 @@ import {
   XCircle,
   Terminal,
   Sparkles,
-  Eye
+  Eye,
+  Braces
 } from 'lucide-react';
 import { LESSONS_DATA } from '../data/lessonsData';
 import { LESSON_EXTRAS } from '../data/lessonExtras';
 import { LEVELS_META, PILLARS_META } from '../data/defaultData';
+import { detectSymbolsInCode } from '../data/symbolsData';
 import VisualSimulator, { VISUAL_DEMO_LIST } from './VisualSimulator';
 import ConceptDiagram from './ConceptDiagram';
 import CodeBlock, { renderHighlightedLine } from './CodeBlock';
+import { SymbolsCatalog } from './SymbolsGuide';
 
 const LESSON_STEPS = [
   { id: 1, label: '១. យល់គំនិត & រូបភាព' },
@@ -41,8 +44,10 @@ export default function LearnView({
   activeLessonId,
   onSelectLesson,
   onCompleteLesson,
-  onNavigateLabs
+  onNavigateLabs,
+  onOpenSymbol
 }) {
+  const [catalogMode, setCatalogMode] = useState('lessons'); // 'lessons' | 'symbols'
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedLineIdx, setSelectedLineIdx] = useState(0);
   const [copiedKey, setCopiedKey] = useState('');
@@ -359,6 +364,33 @@ export default function LearnView({
               </div>
             </div>
 
+            {/* Detected Symbols in Current Lesson Code */}
+            {(() => {
+              const combined = langCode.lines.map((l) => l.code).join('\n');
+              const detected = detectSymbolsInCode(combined);
+              if (detected.length === 0) return null;
+              return (
+                <div className="rounded-2xl border border-indigo-200 bg-indigo-50/60 p-3.5 space-y-2">
+                  <div className="text-xs font-extrabold text-indigo-900">
+                    🔎 សញ្ញាដែលប្រើក្នុងកូដនេះ (ចុចលើសញ្ញាណាមួយដើម្បីអានពន្យល់មុខងារ)៖
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {detected.map((sym) => (
+                      <button
+                        key={sym.id}
+                        type="button"
+                        onClick={() => onOpenSymbol?.(sym.id)}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white border border-indigo-200 hover:border-emerald-400 hover:bg-emerald-50 text-xs transition cursor-pointer"
+                      >
+                        <span className="font-mono-code font-extrabold text-slate-900">{sym.symbol}</span>
+                        <span className="text-[11px] font-semibold text-indigo-700">{sym.nameEn}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
+
             {/* Output Preview Box */}
             {extras?.outputPreview?.[codeLang] && (
               <div className="rounded-2xl bg-slate-950 border border-slate-800 p-4 space-y-1.5">
@@ -540,6 +572,46 @@ export default function LearnView({
   // Lesson Catalog View
   return (
     <div className="space-y-5">
+      {/* Top Mode Switcher: Lessons vs Code Symbols Dictionary */}
+      <div className="rounded-3xl bg-white border border-slate-200/90 p-2.5 shadow-xs flex flex-wrap gap-2">
+        <button
+          onClick={() => setCatalogMode('lessons')}
+          className={`flex-1 sm:flex-none px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 transition cursor-pointer ${
+            catalogMode === 'lessons'
+              ? 'bg-emerald-600 text-white shadow-xs'
+              : 'bg-slate-50 text-slate-700 hover:bg-slate-100'
+          }`}
+        >
+          <BookOpen className="w-4 h-4" />
+          📚 មេរៀន L1–L5 ({LESSONS_DATA.length})
+        </button>
+        <button
+          onClick={() => setCatalogMode('symbols')}
+          className={`flex-1 sm:flex-none px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 transition cursor-pointer ${
+            catalogMode === 'symbols'
+              ? 'bg-slate-900 text-emerald-300 shadow-xs'
+              : 'bg-slate-50 text-slate-700 hover:bg-slate-100'
+          }`}
+        >
+          <Braces className="w-4 h-4" />
+          🔤 វចនានុក្រមសញ្ញាកូដ (..., `, $, =&gt;, ?.)
+        </button>
+      </div>
+
+      {catalogMode === 'symbols' ? (
+        <div className="rounded-3xl bg-white border border-slate-200/90 p-5 shadow-xs">
+          <div className="mb-4">
+            <h2 className="text-lg font-extrabold text-slate-900">
+              វចនានុក្រមសញ្ញាសម្គាល់ក្នុងកូដ (Code Symbols &amp; Operators)
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+              មិនដឹងថា ..., `, {'${}'}, =&gt;, ?., ??, #, :: មានន័យយ៉ាងម៉េចមែនទេ? ស្វែងរក និងមើលឧទាហរណ៍ត្រង់នេះបានភ្លាម!
+            </p>
+          </div>
+          <SymbolsCatalog />
+        </div>
+      ) : (
+        <>
       {/* Header + Filter Bar */}
       <div className="rounded-3xl bg-white border border-slate-200/90 p-5 shadow-xs space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -677,6 +749,8 @@ export default function LearnView({
           );
         })}
       </div>
+        </>
+      )}
     </div>
   );
 }

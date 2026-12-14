@@ -25,6 +25,7 @@ import {
 } from '../data/labsData';
 import { runJsPlayground } from '../utils/codeRunner';
 import { validateConventionalCommit } from '../utils/analytics';
+import { detectSymbolsInCode } from '../data/symbolsData';
 import CodeBlock, { renderHighlightedLine } from './CodeBlock';
 
 const LAB_TABS = [
@@ -52,7 +53,8 @@ function deterministicShuffle(arr, seedStr) {
 
 export default function LabsView({
   state,
-  onMarkSolved
+  onMarkSolved,
+  onOpenSymbol
 }) {
   const [labTab, setLabTab] = useState('playground');
 
@@ -257,6 +259,27 @@ export default function LabsView({
             <div className="rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs sm:text-sm text-amber-900 khmer-prose">
               💼 <strong>ប្រើនៅក្រុមហ៊ុន៖</strong> {activePg.workplaceContextKm}
             </div>
+
+            {(() => {
+              const detected = detectSymbolsInCode(activePg.solutionCode);
+              if (detected.length === 0) return null;
+              return (
+                <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                  <span className="font-bold text-slate-600">🔎 សញ្ញាប្រើក្នុងលំហាត់នេះ៖</span>
+                  {detected.map((sym) => (
+                    <button
+                      key={sym.id}
+                      type="button"
+                      onClick={() => onOpenSymbol?.(sym.id)}
+                      className="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 font-mono-code font-bold text-slate-800 cursor-pointer"
+                      title={sym.nameKm}
+                    >
+                      {sym.symbol}
+                    </button>
+                  ))}
+                </div>
+              );
+            })()}
 
             {/* Code Editor */}
             <div className="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950">

@@ -15,7 +15,8 @@ import {
   Terminal,
   CheckCircle2,
   LayoutGrid,
-  X
+  X,
+  Braces
 } from 'lucide-react';
 import { createInitialState, formatDateISO } from './data/defaultData';
 import { computeCodeStats } from './utils/analytics';
@@ -26,6 +27,7 @@ import ExamsAndBugsView from './components/ExamsAndBugsView';
 import FlashcardsView from './components/FlashcardsView';
 import AnalyticsView from './components/AnalyticsView';
 import PrintDocsView from './components/PrintDocsView';
+import { SymbolsDrawer } from './components/SymbolsGuide';
 
 const STORAGE_KEY = 'codetrack_pro_state_v1';
 const SESSION_STORAGE_KEY = 'codetrack_pro_session_v1';
@@ -80,6 +82,8 @@ export default function App() {
   const [activeLessonId, setActiveLessonId] = useState(null);
   const [moreOpen, setMoreOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState('');
+  const [symbolsModalOpen, setSymbolsModalOpen] = useState(false);
+  const [focusedSymbolId, setFocusedSymbolId] = useState(null);
 
   // Persistent Study Timer
   const [studySession, setStudySession] = useState(() => {
@@ -352,6 +356,19 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-2">
+            {/* Quick Code Symbols Guide Button */}
+            <button
+              onClick={() => {
+                setFocusedSymbolId(null);
+                setSymbolsModalOpen(true);
+              }}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 text-xs font-extrabold transition cursor-pointer"
+              title="វចនានុក្រមសញ្ញាកូដ (..., `, $, =>, ?.)"
+            >
+              <Braces className="w-3.5 h-3.5" />
+              <span>សញ្ញាកូដ</span>
+            </button>
+
             {/* Global Dual Language Switch JS <-> Java */}
             <div className="inline-flex rounded-xl bg-slate-100 p-0.5 border border-slate-200">
               {[
@@ -410,11 +427,22 @@ export default function App() {
               onSelectLesson={handleSelectLesson}
               onCompleteLesson={handleCompleteLesson}
               onNavigateLabs={() => setActiveTab('labs')}
+              onOpenSymbol={(symId) => {
+                setFocusedSymbolId(symId);
+                setSymbolsModalOpen(true);
+              }}
             />
           )}
 
           {activeTab === 'labs' && (
-            <LabsView state={state} onMarkSolved={handleMarkSolved} />
+            <LabsView
+              state={state}
+              onMarkSolved={handleMarkSolved}
+              onOpenSymbol={(symId) => {
+                setFocusedSymbolId(symId);
+                setSymbolsModalOpen(true);
+              }}
+            />
           )}
 
           {activeTab === 'exams' && (
@@ -557,6 +585,13 @@ export default function App() {
           </div>
         </div>
       )}
+
+      {/* Symbols Dictionary Modal / Drawer */}
+      <SymbolsDrawer
+        open={symbolsModalOpen}
+        focusSymbolId={focusedSymbolId}
+        onClose={() => setSymbolsModalOpen(false)}
+      />
 
       {/* Toast */}
       {toastMsg && (

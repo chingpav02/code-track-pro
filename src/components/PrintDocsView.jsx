@@ -8,13 +8,15 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import { createInitialState } from '../data/defaultData';
+import { CODE_SYMBOLS } from '../data/symbolsData';
 
 const SHEETS = [
   { id: 'oop', label: '1. OOP 4 Pillars & SOLID' },
   { id: 'dsa', label: '2. Big-O & DSA Matrix' },
   { id: 'git', label: '3. Git Daily Workflow' },
   { id: 'sql', label: '4. SQL Joins & HTTP Codes' },
-  { id: 'bugs', label: '5. My Bug Journal' }
+  { id: 'bugs', label: '5. My Bug Journal' },
+  { id: 'symbols', label: '6. សញ្ញាកូដសំខាន់ៗ (..., `, $, =>)' }
 ];
 
 export default function PrintDocsView({
@@ -282,6 +284,36 @@ export default function PrintDocsView({
                     <div><strong>Solution:</strong> {b.solutionKm}</div>
                   </div>
                 ))}
+              </div>
+            )}
+
+            {sheetId === 'symbols' && (
+              <div className="space-y-3 text-xs">
+                <table className="w-full border-collapse border border-slate-300">
+                  <thead>
+                    <tr className="bg-slate-100">
+                      <th className="border border-slate-300 p-2 text-left w-24">សញ្ញា</th>
+                      <th className="border border-slate-300 p-2 text-left w-40">ឈ្មោះ &amp; ភាសា</th>
+                      <th className="border border-slate-300 p-2 text-left">អត្ថន័យងាយយល់</th>
+                      <th className="border border-slate-300 p-2 text-left">ប្រយ័ត្ន</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {CODE_SYMBOLS.map((sym) => (
+                      <tr key={sym.id} className="print-avoid-break">
+                        <td className="border border-slate-300 p-2 font-mono-code font-extrabold text-sm">
+                          {sym.symbol}
+                        </td>
+                        <td className="border border-slate-300 p-2">
+                          <div className="font-bold">{sym.nameEn}</div>
+                          <div className="text-[10px] text-slate-500">{sym.lang}</div>
+                        </td>
+                        <td className="border border-slate-300 p-2">{sym.simpleMeaningKm}</td>
+                        <td className="border border-slate-300 p-2">{sym.watchOutKm}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             )}
           </div>
