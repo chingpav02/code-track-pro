@@ -13,7 +13,8 @@ import {
   Cpu,
   Target,
   Sparkles,
-  BarChart3
+  BarChart3,
+  Zap
 } from 'lucide-react';
 import { PILLARS_META, DAY_LABELS_KM } from '../data/defaultData';
 import { LESSONS_DATA } from '../data/lessonsData';
@@ -94,6 +95,13 @@ export default function DashboardView({
             >
               <Play className="w-4 h-4 fill-current" />
               {state.lastStudy?.lessonId ? 'បន្តមេរៀនចុងក្រោយ' : 'ចាប់ផ្ដើមមេរៀនដំបូង'}
+            </button>
+            <button
+              onClick={() => onNavigate('jsstudio')}
+              className="py-2.5 px-4 rounded-2xl bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-sm hover:bg-amber-300 transition inline-flex items-center gap-2 cursor-pointer"
+            >
+              <Zap className="w-4 h-4" />
+              រៀន JS &amp; ប្រៀបធៀបភាសាផ្សេង
             </button>
             <button
               onClick={() => onNavigate('labs')}
@@ -345,6 +353,13 @@ export default function DashboardView({
       <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[
           {
+            icon: Zap,
+            title: 'JS & ភាសាផ្សេង',
+            sub: 'រៀន JS ងាយ + ប្រៀបធៀប Java/C#/C',
+            color: 'text-amber-800 bg-amber-50 border-amber-200',
+            onClick: () => onNavigate('jsstudio')
+          },
+          {
             icon: Cpu,
             title: 'Visual OOP & DSA',
             sub: 'មើល Memory, Poly & Binary Search',
@@ -364,13 +379,6 @@ export default function DashboardView({
             sub: 'កត់ត្រា Error & Mock Test',
             color: 'text-rose-700 bg-rose-50 border-rose-200',
             onClick: () => onNavigate('exams')
-          },
-          {
-            icon: Printer,
-            title: 'Print A4 Cheat Sheet',
-            sub: 'OOP, Big-O, Git, SQL',
-            color: 'text-amber-700 bg-amber-50 border-amber-200',
-            onClick: () => onNavigate('print')
           }
         ].map((tile) => {
           const Icon = tile.icon;

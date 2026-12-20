@@ -51,7 +51,7 @@ function formatLogArg(v) {
 }
 
 self.onmessage = function(e) {
-  const { userCode, fnName, testCases } = e.data;
+  const { mode = 'tests', userCode, fnName, testCases = [] } = e.data;
   const logs = [];
   const console = {
     log: (...args) => logs.push(args.map(formatLogArg).join(' ')),
@@ -60,6 +60,32 @@ self.onmessage = function(e) {
   };
 
   const t0 = performance.now();
+
+  if (mode === 'snippet') {
+    try {
+      const fn = new Function('console', '"use strict";\\n' + userCode);
+      fn(console);
+      self.postMessage({
+        ok: true,
+        compileError: null,
+        timedOut: false,
+        logs,
+        elapsedMs: Math.max(1, Math.round(performance.now() - t0)),
+        results: []
+      });
+    } catch (err) {
+      self.postMessage({
+        ok: false,
+        compileError: err && err.message ? err.message : String(err),
+        timedOut: false,
+        logs,
+        elapsedMs: Math.round(performance.now() - t0),
+        results: []
+      });
+    }
+    return;
+  }
+
   let targetFn = null;
   try {
     const factory = new Function('console', '"use strict";\\n' + userCode + '\\n; return typeof ' + fnName + ' === "function" ? ' + fnName + ' : null;');
@@ -126,7 +152,7 @@ self.onmessage = function(e) {
 };
 `;
 
-export function runJsPlayground(userCode, fnName, testCases, timeoutMs = 2000) {
+function executeInWorker(payload, timeoutMs = 2000) {
   return new Promise((resolve) => {
     if (typeof Worker === 'undefined') {
       resolve({
@@ -187,6 +213,14 @@ export function runJsPlayground(userCode, fnName, testCases, timeoutMs = 2000) {
       });
     };
 
-    worker.postMessage({ userCode, fnName, testCases });
+    worker.postMessage(payload);
   });
+}
+
+export function runJsPlayground(userCode, fnName, testCases, timeoutMs = 2000) {
+  return executeInWorker({ mode: 'tests', userCode, fnName, testCases }, timeoutMs);
+}
+
+export function runJsSnippet(userCode, timeoutMs = 1500) {
+  return executeInWorker({ mode: 'snippet', userCode }, timeoutMs);
 }

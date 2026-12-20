@@ -16,12 +16,14 @@ import {
   CheckCircle2,
   LayoutGrid,
   X,
-  Braces
+  Braces,
+  Zap
 } from 'lucide-react';
 import { createInitialState, formatDateISO } from './data/defaultData';
 import { computeCodeStats } from './utils/analytics';
 import DashboardView from './components/DashboardView';
 import LearnView from './components/LearnView';
+import JsStudioView from './components/JsStudioView';
 import LabsView from './components/LabsView';
 import ExamsAndBugsView from './components/ExamsAndBugsView';
 import FlashcardsView from './components/FlashcardsView';
@@ -37,6 +39,7 @@ const LANG_STORAGE_KEY = 'codetrack_pro_lang_v1';
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'ទំព័រដើម', mobileLabel: 'ដើម', sub: 'Roadmap & Daily', icon: Home },
   { id: 'learn', label: 'បន្ទប់រៀន L1–L5', mobileLabel: 'រៀន', sub: 'OOP, DSA & Visual', icon: BookOpen },
+  { id: 'jsstudio', label: 'JS & ភាសាផ្សេង', mobileLabel: 'JS', sub: 'Syntax & Connect', icon: Zap },
   { id: 'labs', label: 'Coding Labs', mobileLabel: 'Labs', sub: 'JS Runner & Bugs', icon: Code2 },
   { id: 'exams', label: 'ប្រឡង & Bug Log', mobileLabel: 'ប្រឡង', sub: 'Mocks & Journal', icon: GraduationCap },
   { id: 'flashcards', label: 'Flashcards SRS', mobileLabel: 'Cards', sub: 'Interview Recall', icon: Layers },
@@ -44,7 +47,7 @@ const NAV_ITEMS = [
   { id: 'print', label: 'Print A4 & កំណត់', mobileLabel: 'Print', sub: 'Cheat Sheets', icon: Printer }
 ];
 
-const MOBILE_PRIMARY_IDS = ['dashboard', 'learn', 'labs', 'exams'];
+const MOBILE_PRIMARY_IDS = ['dashboard', 'learn', 'jsstudio', 'labs'];
 
 export default function App() {
   const [state, setState] = useState(() => {
@@ -427,6 +430,17 @@ export default function App() {
               onSelectLesson={handleSelectLesson}
               onCompleteLesson={handleCompleteLesson}
               onNavigateLabs={() => setActiveTab('labs')}
+              onOpenJsStudio={() => setActiveTab('jsstudio')}
+              onOpenSymbol={(symId) => {
+                setFocusedSymbolId(symId);
+                setSymbolsModalOpen(true);
+              }}
+            />
+          )}
+
+          {activeTab === 'jsstudio' && (
+            <JsStudioView
+              onLogActivity={logActivity}
               onOpenSymbol={(symId) => {
                 setFocusedSymbolId(symId);
                 setSymbolsModalOpen(true);
@@ -538,7 +552,7 @@ export default function App() {
           <button
             onClick={() => setMoreOpen((v) => !v)}
             className={`py-2 flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold cursor-pointer ${
-              ['flashcards', 'analytics', 'print'].includes(activeTab) ? 'text-emerald-600' : 'text-slate-500'
+              ['exams', 'flashcards', 'analytics', 'print'].includes(activeTab) ? 'text-emerald-600' : 'text-slate-500'
             }`}
           >
             <LayoutGrid className="w-5 h-5" />
@@ -563,8 +577,8 @@ export default function App() {
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="grid grid-cols-3 gap-2">
-              {['flashcards', 'analytics', 'print'].map((id) => {
+            <div className="grid grid-cols-2 gap-2">
+              {['exams', 'flashcards', 'analytics', 'print'].map((id) => {
                 const item = NAV_ITEMS.find((n) => n.id === id);
                 const Icon = item.icon;
                 return (

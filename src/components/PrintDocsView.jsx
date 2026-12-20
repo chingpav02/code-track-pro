@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { createInitialState } from '../data/defaultData';
 import { CODE_SYMBOLS } from '../data/symbolsData';
+import { SYNTAX_BRIDGE_TOPICS } from '../data/jsStudioData';
 
 const SHEETS = [
   { id: 'oop', label: '1. OOP 4 Pillars & SOLID' },
@@ -16,7 +17,8 @@ const SHEETS = [
   { id: 'git', label: '3. Git Daily Workflow' },
   { id: 'sql', label: '4. SQL Joins & HTTP Codes' },
   { id: 'bugs', label: '5. My Bug Journal' },
-  { id: 'symbols', label: '6. សញ្ញាកូដសំខាន់ៗ (..., `, $, =>)' }
+  { id: 'symbols', label: '6. សញ្ញាកូដសំខាន់ៗ (..., `, $, =>)' },
+  { id: 'jsbridge', label: '7. ប្រៀបធៀប JS ↔ Java ↔ C# ↔ Python' }
 ];
 
 export default function PrintDocsView({
@@ -310,6 +312,40 @@ export default function PrintDocsView({
                         </td>
                         <td className="border border-slate-300 p-2">{sym.simpleMeaningKm}</td>
                         <td className="border border-slate-300 p-2">{sym.watchOutKm}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            {sheetId === 'jsbridge' && (
+              <div className="space-y-3 text-xs">
+                <table className="w-full border-collapse border border-slate-300">
+                  <thead>
+                    <tr className="bg-slate-100">
+                      <th className="border border-slate-300 p-2 text-left w-36">ប្រធានបទ</th>
+                      <th className="border border-slate-300 p-2 text-left">JavaScript</th>
+                      <th className="border border-slate-300 p-2 text-left">Java</th>
+                      <th className="border border-slate-300 p-2 text-left">C# / Python</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {SYNTAX_BRIDGE_TOPICS.map((tp) => (
+                      <tr key={tp.id} className="print-avoid-break align-top">
+                        <td className="border border-slate-300 p-2 font-bold">
+                          {tp.topicKm}
+                          <div className="text-[10px] font-normal text-slate-600 mt-1">{tp.diffNoteKm}</div>
+                        </td>
+                        <td className="border border-slate-300 p-2">
+                          <pre className="font-mono-code text-[10px] whitespace-pre-wrap">{tp.snippets.js}</pre>
+                        </td>
+                        <td className="border border-slate-300 p-2">
+                          <pre className="font-mono-code text-[10px] whitespace-pre-wrap">{tp.snippets.java}</pre>
+                        </td>
+                        <td className="border border-slate-300 p-2">
+                          <pre className="font-mono-code text-[10px] whitespace-pre-wrap">{tp.snippets.csharp}</pre>
+                        </td>
                       </tr>
                     ))}
                   </tbody>

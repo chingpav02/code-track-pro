@@ -17,7 +17,8 @@ import {
   Terminal,
   Sparkles,
   Eye,
-  Braces
+  Braces,
+  Zap
 } from 'lucide-react';
 import { LESSONS_DATA } from '../data/lessonsData';
 import { LESSON_EXTRAS } from '../data/lessonExtras';
@@ -45,6 +46,7 @@ export default function LearnView({
   onSelectLesson,
   onCompleteLesson,
   onNavigateLabs,
+  onOpenJsStudio,
   onOpenSymbol
 }) {
   const [catalogMode, setCatalogMode] = useState('lessons'); // 'lessons' | 'symbols'
@@ -595,6 +597,13 @@ export default function LearnView({
         >
           <Braces className="w-4 h-4" />
           🔤 វចនានុក្រមសញ្ញាកូដ (..., `, $, =&gt;, ?.)
+        </button>
+        <button
+          onClick={() => onOpenJsStudio?.()}
+          className="flex-1 sm:flex-none px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 transition bg-amber-50 border border-amber-200 text-amber-900 hover:bg-amber-100 cursor-pointer"
+        >
+          <Zap className="w-4 h-4 text-amber-600" />
+          ⚡ រៀន JS + ប្រៀបធៀបភាសាផ្សេង
         </button>
       </div>
 
