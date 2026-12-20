@@ -39,7 +39,7 @@ const LANG_STORAGE_KEY = 'codetrack_pro_lang_v1';
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'ទំព័រដើម', mobileLabel: 'ដើម', sub: 'Roadmap & Daily', icon: Home },
   { id: 'learn', label: 'បន្ទប់រៀន L1–L5', mobileLabel: 'រៀន', sub: 'OOP, DSA & Visual', icon: BookOpen },
-  { id: 'jsstudio', label: 'JS & ភាសាផ្សេង', mobileLabel: 'JS', sub: 'Syntax & Connect', icon: Zap },
+  { id: 'jsstudio', label: 'JS • HTML • Vue • React', mobileLabel: 'JS/Web', sub: 'Syntax & Frameworks', icon: Zap },
   { id: 'labs', label: 'Coding Labs', mobileLabel: 'Labs', sub: 'JS Runner & Bugs', icon: Code2 },
   { id: 'exams', label: 'ប្រឡង & Bug Log', mobileLabel: 'ប្រឡង', sub: 'Mocks & Journal', icon: GraduationCap },
   { id: 'flashcards', label: 'Flashcards SRS', mobileLabel: 'Cards', sub: 'Interview Recall', icon: Layers },
@@ -87,6 +87,7 @@ export default function App() {
   const [toastMsg, setToastMsg] = useState('');
   const [symbolsModalOpen, setSymbolsModalOpen] = useState(false);
   const [focusedSymbolId, setFocusedSymbolId] = useState(null);
+  const [jsStudioSubTab, setJsStudioSubTab] = useState('quick');
 
   // Persistent Study Timer
   const [studySession, setStudySession] = useState(() => {
@@ -406,7 +407,10 @@ export default function App() {
               codeLang={codeLang}
               timerRunning={studySession.running}
               onToggleTimer={handleToggleTimer}
-              onNavigate={(tabId) => setActiveTab(tabId)}
+              onNavigate={(tabId, subTab) => {
+                if (tabId === 'jsstudio' && subTab) setJsStudioSubTab(subTab);
+                setActiveTab(tabId);
+              }}
               onOpenLevel={(lvl) => {
                 setSelectedLevelFilter(lvl);
                 setActiveLessonId(null);
@@ -430,7 +434,10 @@ export default function App() {
               onSelectLesson={handleSelectLesson}
               onCompleteLesson={handleCompleteLesson}
               onNavigateLabs={() => setActiveTab('labs')}
-              onOpenJsStudio={() => setActiveTab('jsstudio')}
+              onOpenJsStudio={(subTab = 'frontend') => {
+                setJsStudioSubTab(subTab);
+                setActiveTab('jsstudio');
+              }}
               onOpenSymbol={(symId) => {
                 setFocusedSymbolId(symId);
                 setSymbolsModalOpen(true);
@@ -440,6 +447,7 @@ export default function App() {
 
           {activeTab === 'jsstudio' && (
             <JsStudioView
+              initialSubTab={jsStudioSubTab}
               onLogActivity={logActivity}
               onOpenSymbol={(symId) => {
                 setFocusedSymbolId(symId);

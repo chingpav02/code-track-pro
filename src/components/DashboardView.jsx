@@ -97,11 +97,11 @@ export default function DashboardView({
               {state.lastStudy?.lessonId ? 'បន្តមេរៀនចុងក្រោយ' : 'ចាប់ផ្ដើមមេរៀនដំបូង'}
             </button>
             <button
-              onClick={() => onNavigate('jsstudio')}
+              onClick={() => onNavigate('jsstudio', 'frontend')}
               className="py-2.5 px-4 rounded-2xl bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-sm hover:bg-amber-300 transition inline-flex items-center gap-2 cursor-pointer"
             >
               <Zap className="w-4 h-4" />
-              រៀន JS &amp; ប្រៀបធៀបភាសាផ្សេង
+              JS+HTML ↔ Vue ↔ React
             </button>
             <button
               onClick={() => onNavigate('labs')}
@@ -354,10 +354,10 @@ export default function DashboardView({
         {[
           {
             icon: Zap,
-            title: 'JS & ភាសាផ្សេង',
-            sub: 'រៀន JS ងាយ + ប្រៀបធៀប Java/C#/C',
+            title: 'JS+HTML • Vue • React',
+            sub: 'ប្រៀបធៀប ១០ មុខងារ + Live Demo',
             color: 'text-amber-800 bg-amber-50 border-amber-200',
-            onClick: () => onNavigate('jsstudio')
+            onClick: () => onNavigate('jsstudio', 'frontend')
           },
           {
             icon: Cpu,

@@ -4,7 +4,8 @@ export const SYMBOL_CATEGORIES = [
   'ប្រៀបធៀប & លក្ខខណ្ឌ',
   'Function & វង់ក្រចក',
   'គណនា',
-  'OOP & Java'
+  'OOP & Java',
+  'Web / Vue / React'
 ];
 
 export const CODE_SYMBOLS = [
@@ -343,6 +344,62 @@ export const CODE_SYMBOLS = [
     exampleCode: `int age = 22;\nString role = "INTERN";`,
     exampleOutput: `Compile ស្អាតគ្មាន Syntax Error`,
     watchOutKm: 'ហាមដាក់ `;` ភ្លាមៗនៅចុង `if (x > 0);` ព្រោះវាបិទ if ចោលធ្វើឱ្យបន្ទាត់បន្ទាប់រត់រហូត!'
+  },
+  {
+    id: 'sym-vue-mustache',
+    symbol: '{{ }} vs { }',
+    matchTokens: ['{{'],
+    nameKm: 'បង្ហាញតម្លៃលើអេក្រង់ (Vue Mustache vs React JSX)',
+    nameEn: 'Template Expression Binding',
+    lang: 'Vue & React',
+    category: 'Web / Vue / React',
+    simpleMeaningKm: 'Vue ប្រើវង់ក្រចកធ្នូ ២ ជាន់ `{{ name }}` ដើម្បីបង្ហាញ Variable លើ HTML។ ចំណែក React JSX ប្រើតែ ១ ជាន់ `{name}` ប៉ុណ្ណោះ!',
+    whenToUseKm: 'ប្រើគ្រប់ពេលបង្ហាញឈ្មោះ តម្លៃ ឬចំនួនសរុបលើទំព័រ Web (Vue Template / React JSX)។',
+    exampleCode: `<!-- Vue 3 -->\n<h2>{{ user.name }}</h2>\n\n// React JSX\n<h2>{user.name}</h2>`,
+    exampleOutput: `<h2>Dara</h2>`,
+    watchOutKm: 'កុំសរសេរ {{ name }} ក្នុង React — ព្រោះ React គិតថាវាជា Object នៅក្នុង { } ហើយនឹង Error!'
+  },
+  {
+    id: 'sym-vue-at-event',
+    symbol: '@click / @submit',
+    matchTokens: ['@click', '@submit', '@change', '@input'],
+    nameKm: 'សញ្ញា @ ក្នុង Vue (Event Listener)',
+    nameEn: 'Vue Event Shorthand (v-on:)',
+    lang: 'Vue',
+    category: 'Web / Vue / React',
+    simpleMeaningKm: '`@click` គឺជាអក្សរកាត់របស់ `v-on:click` ក្នុង Vue ដើម្បីចាប់ការចុចរបស់អ្នកប្រើ — ស្មើនឹង `onClick={...}` ក្នុង React ឬ `addEventListener("click")` ក្នុង JS!',
+    whenToUseKm: 'ប្រើលើប៊ូតុង និង Form (`@submit.prevent="save"` ការពារកុំឱ្យ Page Refresh)។',
+    exampleCode: `<button @click="count++">បូក ១</button>\n<form @submit.prevent="handleLogin">...</form>`,
+    exampleOutput: `ចុចប៊ូតុង count កើន 1; Submit មិន Reload Page ទេ`,
+    watchOutKm: 'ក្នុង React ប្រើ `onClick={() => ...}` និង `e.preventDefault()` — គ្មាន `@click.prevent` ទេ!'
+  },
+  {
+    id: 'sym-vue-bind',
+    symbol: ':class / :key / v-bind',
+    matchTokens: [':class', ':key', ':src', 'v-bind', 'v-model', 'v-if', 'v-for'],
+    nameKm: 'សញ្ញាចុចពីរ : និង v- ក្នុង Vue Directives',
+    nameEn: 'Vue Binding & Directives',
+    lang: 'Vue',
+    category: 'Web / Vue / React',
+    simpleMeaningKm: 'សញ្ញា `:` មុខ Attribute (ដូច `:class`, `:key`, `:src`) ប្រាប់ Vue ថា "តម្លៃក្នុងសម្រង់ជា JS Variable មិនមែនអក្សរធម្មតាទេ!" — ស្មើនឹង `attr={jsVar}` ក្នុង React!',
+    whenToUseKm: '`:key="p.id"` ក្នុង `v-for`, `v-model="search"` លើ Input, និង `:class` ប្ដូរពណ៌ Tailwind តាម State។',
+    exampleCode: `<li v-for="p in items" :key="p.id">\n  <img :src="p.image" />\n</li>`,
+    exampleOutput: `Vue ទាញតម្លៃពិតពី p.id និង p.image ជំនួសអក្សរ "p.image"`,
+    watchOutKm: 'បើភ្លេចសញ្ញា `:` (សរសេរ `src="p.image"`) នោះ HTML នឹងរករូបភាពឈ្មោះ "p.image" មិនឃើញ!'
+  },
+  {
+    id: 'sym-react-classname',
+    symbol: 'className / <>...</>',
+    matchTokens: ['className', '<>', '</>'],
+    nameKm: 'className និង Fragment (<>...</>) ក្នុង React JSX',
+    nameEn: 'React JSX Attributes & Fragment',
+    lang: 'React',
+    category: 'Web / Vue / React',
+    simpleMeaningKm: 'ក្នុង React ត្រូវសរសេរ `className` ជំនួស `class` (ព្រោះ `class` ជា Keyword របស់ JS) ហើយ `<>...</>` សម្រាប់រុំ Elements ច្រើនដោយមិនបង្កើត `<div>` លើស!',
+    whenToUseKm: 'ប្រើគ្រប់ពេលសរសេរ Tailwind CSS ក្នុង React Component និងពេល return JSX tags លើសពី ១។',
+    exampleCode: `return (\n  <>\n    <h1 className="text-xl font-bold">Hi</h1>\n    <button onClick={save}>រក្សាទុក</button>\n  </>\n);`,
+    exampleOutput: `Render <h1> និង <button> ស្អាតគ្មាន <div> រុំខាងក្រៅ`,
+    watchOutKm: 'React ប្រើ CamelCase៖ `className`, `htmlFor`, `onClick`, `onChange` (ខុសពី HTML/Vue)!'
   }
 ];
 

@@ -599,11 +599,11 @@ export default function LearnView({
           🔤 វចនានុក្រមសញ្ញាកូដ (..., `, $, =&gt;, ?.)
         </button>
         <button
-          onClick={() => onOpenJsStudio?.()}
+          onClick={() => onOpenJsStudio?.('frontend')}
           className="flex-1 sm:flex-none px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 transition bg-amber-50 border border-amber-200 text-amber-900 hover:bg-amber-100 cursor-pointer"
         >
           <Zap className="w-4 h-4 text-amber-600" />
-          ⚡ រៀន JS + ប្រៀបធៀបភាសាផ្សេង
+          ⚡ JS+HTML ↔ Vue ↔ React
         </button>
       </div>
 

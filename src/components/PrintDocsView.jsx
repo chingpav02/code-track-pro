@@ -10,6 +10,7 @@ import {
 import { createInitialState } from '../data/defaultData';
 import { CODE_SYMBOLS } from '../data/symbolsData';
 import { SYNTAX_BRIDGE_TOPICS } from '../data/jsStudioData';
+import { VUE_REACT_SYMBOL_MAP } from '../data/frontendBridgeData';
 
 const SHEETS = [
   { id: 'oop', label: '1. OOP 4 Pillars & SOLID' },
@@ -18,7 +19,8 @@ const SHEETS = [
   { id: 'sql', label: '4. SQL Joins & HTTP Codes' },
   { id: 'bugs', label: '5. My Bug Journal' },
   { id: 'symbols', label: '6. សញ្ញាកូដសំខាន់ៗ (..., `, $, =>)' },
-  { id: 'jsbridge', label: '7. ប្រៀបធៀប JS ↔ Java ↔ C# ↔ Python' }
+  { id: 'jsbridge', label: '7. ប្រៀបធៀប JS ↔ Java ↔ C# ↔ Python' },
+  { id: 'frontend', label: '8. JS+HTML ↔ Vue 3 ↔ React' }
 ];
 
 export default function PrintDocsView({
@@ -346,6 +348,31 @@ export default function PrintDocsView({
                         <td className="border border-slate-300 p-2">
                           <pre className="font-mono-code text-[10px] whitespace-pre-wrap">{tp.snippets.csharp}</pre>
                         </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            {sheetId === 'frontend' && (
+              <div className="space-y-3 text-xs">
+                <table className="w-full border-collapse border border-slate-300">
+                  <thead>
+                    <tr className="bg-slate-100">
+                      <th className="border border-slate-300 p-2 text-left">មុខងារ</th>
+                      <th className="border border-slate-300 p-2 text-left">JS + HTML</th>
+                      <th className="border border-slate-300 p-2 text-left">Vue 3</th>
+                      <th className="border border-slate-300 p-2 text-left">React</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {VUE_REACT_SYMBOL_MAP.map((row) => (
+                      <tr key={row.concept} className="print-avoid-break">
+                        <td className="border border-slate-300 p-2 font-bold">{row.concept}</td>
+                        <td className="border border-slate-300 p-2 font-mono-code text-[10px]">{row.html}</td>
+                        <td className="border border-slate-300 p-2 font-mono-code text-[10px] font-bold">{row.vue}</td>
+                        <td className="border border-slate-300 p-2 font-mono-code text-[10px] font-bold">{row.react}</td>
                       </tr>
                     ))}
                   </tbody>

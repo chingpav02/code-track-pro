@@ -5,7 +5,7 @@ const KEYWORDS = new Set([
   'const', 'let', 'var', 'function', 'return', 'if', 'else', 'for', 'while', 'of', 'in',
   'class', 'extends', 'implements', 'interface', 'abstract', 'public', 'private', 'protected',
   'static', 'final', 'void', 'new', 'this', 'super', 'async', 'await', 'try', 'catch',
-  'throw', 'throws', 'import', 'export', 'default', 'true', 'false', 'null', 'undefined',
+  'throw', 'throws', 'import', 'export', 'default', 'from', 'true', 'false', 'null', 'undefined',
   'int', 'double', 'boolean', 'long', 'String', 'SELECT', 'FROM', 'WHERE', 'JOIN', 'INNER',
   'LEFT', 'ON', 'GROUP', 'BY', 'HAVING', 'CREATE', 'INDEX', 'UPDATE', 'DELETE', 'LIMIT',
   'AND', 'OR', 'AS', 'COUNT', 'SUM', 'COALESCE'
@@ -26,12 +26,23 @@ export function renderHighlightedLine(line) {
   while (i < len) {
     const ch = line[i];
 
-    // Comments: // or -- or # (when preceded by space or start for shell/git)
+    // Comments: //, --, <!-- ... -->, or # (when preceded by space or start for shell/git)
     if (
       (ch === '/' && line[i + 1] === '/') ||
       (ch === '-' && line[i + 1] === '-') ||
       (ch === '#' && (i === 0 || line[i - 1] === ' '))
     ) {
+      tokens.push({ type: 'comment', text: line.slice(i) });
+      break;
+    }
+
+    if (ch === '<' && line.slice(i, i + 4) === '<!--') {
+      const endIdx = line.indexOf('-->', i + 4);
+      if (endIdx !== -1) {
+        tokens.push({ type: 'comment', text: line.slice(i, endIdx + 3) });
+        i = endIdx + 3;
+        continue;
+      }
       tokens.push({ type: 'comment', text: line.slice(i) });
       break;
     }
@@ -89,7 +100,7 @@ export function renderHighlightedLine(line) {
 
     // Punctuation / Whitespace
     let j = i + 1;
-    while (j < len && !/[A-Za-z0-9_$@#"'`/\-]/.test(line[j])) j += 1;
+    while (j < len && !/[A-Za-z0-9_$@#"'`/\-<]/.test(line[j])) j += 1;
     tokens.push({ type: 'plain', text: line.slice(i, j) });
     i = j;
   }

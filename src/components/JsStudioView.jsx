@@ -11,7 +11,8 @@ import {
   ShoppingCart,
   Sun,
   Moon,
-  Send
+  Send,
+  Layers
 } from 'lucide-react';
 import {
   JS_QUICK_LESSONS,
@@ -22,30 +23,43 @@ import {
 import { detectSymbolsInCode } from '../data/symbolsData';
 import { runJsSnippet } from '../utils/codeRunner';
 import CodeBlock from './CodeBlock';
+import FrontendBridgePanel from './FrontendBridgePanel';
 
 const STUDIO_TABS = [
   {
     id: 'quick',
-    labelKm: '១. រៀន JS ងាយយល់ + Run ផ្ទាល់',
-    sub: '៨ មេរៀនខ្លីៗ សាកកែ និង Run កូដភ្លាម',
+    labelKm: '១. រៀន JS + Run ផ្ទាល់',
+    sub: '៨ មេរៀនខ្លីៗ កែ & Run ភ្លាម',
     icon: Zap
   },
   {
+    id: 'frontend',
+    labelKm: '២. JS+HTML ↔ Vue ↔ React',
+    sub: 'ប្រៀបធៀប ១០ មុខងារ + Live Demo',
+    icon: Layers
+  },
+  {
     id: 'compare',
-    labelKm: '២. ប្រៀបធៀប Syntax ជាមួយភាសាផ្សេង',
+    labelKm: '៣. ប្រៀបធៀបភាសាផ្សេង',
     sub: 'JS ↔ Java ↔ C# ↔ C ↔ Python',
     icon: ArrowLeftRight
   },
   {
     id: 'connect',
-    labelKm: '៣. របៀប JS ភ្ជាប់ HTML / CSS / API / SQL',
-    sub: 'មើលលំហូរតភ្ជាប់ពិត + Interactive Demo',
+    labelKm: '៤. ភ្ជាប់ HTML / API / SQL',
+    sub: 'លំហូរ JSON + Backend Demo',
     icon: Link2
   }
 ];
 
-export default function JsStudioView({ onOpenSymbol, onLogActivity }) {
-  const [subTab, setSubTab] = useState('quick');
+export default function JsStudioView({ onOpenSymbol, onLogActivity, initialSubTab = 'quick' }) {
+  const [subTab, setSubTab] = useState(initialSubTab);
+
+  useEffect(() => {
+    if (initialSubTab && STUDIO_TABS.some((t) => t.id === initialSubTab)) {
+      setSubTab(initialSubTab);
+    }
+  }, [initialSubTab]);
 
   // Tab 1: Quick JS Lessons + Live Snippet Runner
   const [activeJsId, setActiveJsId] = useState(JS_QUICK_LESSONS[0].id);
@@ -103,11 +117,11 @@ export default function JsStudioView({ onOpenSymbol, onLogActivity }) {
             JS Learning Studio &amp; Cross-Language Syntax Bridge
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-            រៀន JavaScript ពី ០ ដោយអាចសាក Run កូដភ្លាមៗ, ប្រៀបធៀប Syntax ជាមួយ Java / C# / C / Python និងមើលរបៀប JS ភ្ជាប់ HTML, CSS &amp; Backend API។
+            រៀន JavaScript ពី ០, ប្រៀបធៀប <strong>JS+HTML ↔ Vue 3 ↔ React</strong>, ភាសាផ្សេង (Java/C#/C/Python) និងលំហូរភ្ជាប់ API &amp; SQL។
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
           {STUDIO_TABS.map((t) => {
             const Icon = t.icon;
             const active = subTab === t.id;
@@ -284,7 +298,12 @@ export default function JsStudioView({ onOpenSymbol, onLogActivity }) {
         </div>
       )}
 
-      {/* TAB 2: CROSS-LANGUAGE SYNTAX COMPARATOR */}
+      {/* TAB 2: JS + HTML <-> VUE 3 <-> REACT */}
+      {subTab === 'frontend' && (
+        <FrontendBridgePanel onOpenSymbol={onOpenSymbol} />
+      )}
+
+      {/* TAB 3: CROSS-LANGUAGE SYNTAX COMPARATOR */}
       {subTab === 'compare' && (
         <div className="space-y-4">
           <div className="rounded-3xl bg-white border border-slate-200/90 p-4 sm:p-5 shadow-xs space-y-3">
